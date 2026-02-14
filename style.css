@@ -1,0 +1,546 @@
+*{
+    margin:0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: sans-serif;
+
+}
+
+body{
+    width: 100%;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: #ffe5e5;
+}
+
+.container{
+    display: flex;
+    flex-direction: column;
+    text-align: center;
+    align-items: center;
+    gap: 20px;
+    max-width: 500px;
+    margin: 20px;
+}
+.container .tenor-gif-embed{
+    max-width: 200px;
+
+}
+.container .btn{
+    display: flex;
+    gap: 25px;
+}
+.btn a{
+    text-decoration: none;
+    color: #111;
+    background:#fff;
+    padding: 10px 25px;
+    border-radius: 8px;
+    box-shadow: 0.5rem 1rem 3rem hsl(0,0%,0%,0.3);
+}
+.container .tenor-gif-embed {
+    max-width: 220px;
+    margin: 0 auto;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 10px 30px rgba(255, 0, 90, 0.25);
+    transition: transform 0.4s ease, box-shadow 0.4s ease;
+}
+.container .tenor-gif-embed:hover {
+    transform: scale(1.08) rotate(1deg);
+    box-shadow: 0 20px 45px rgba(255, 0, 90, 0.45);
+}
+.container .btn {
+    display: flex;
+    gap: 25px;
+}
+
+.btn a {
+    text-decoration: none;
+    color: #111;
+    background: #fff;
+    padding: 12px 30px;
+    border-radius: 999px;
+    font-size: 16px;
+    font-weight: bold;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+    transition: all 0.35s ease;
+    position: relative;
+    overflow: hidden;
+}
+.btn a:hover {
+    transform: translateY(-6px) scale(1.08);
+    background: #ff4d6d;
+    color: #fff;
+    box-shadow: 0 20px 40px rgba(255, 77, 109, 0.6);
+}
+.btn a::after {
+    content: "💖 💕 💘";
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    font-size: 18px;
+    transition: opacity 0.3s ease;
+}
+
+.btn a:hover::after {
+    opacity: 1;
+}
+
+body {
+    background: radial-gradient(circle at top, #ffd6e8, #ffe5e5);
+}
+/* floating hearts */
+.hearts {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: 0;
+}
+
+.heart {
+    position: absolute;
+    bottom: -20px;
+    font-size: 20px;
+    animation: floatUp linear forwards;
+    opacity: 0.8;
+}
+
+@keyframes floatUp {
+    from {
+        transform: translateY(0) scale(1);
+        opacity: 1;
+    }
+    to {
+        transform: translateY(-110vh) scale(1.6);
+        opacity: 0;
+    }
+}
+.explosion {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 999;
+}
+
+.sparkle {
+    position: absolute;
+    font-size: 28px;
+    animation: explode 1.5s ease-out forwards;
+}
+
+@keyframes explode {
+    from {
+        transform: translate(0,0) scale(0.5);
+        opacity: 1;
+    }
+    to {
+        transform: translate(var(--x), var(--y)) scale(2);
+        opacity: 0;
+    }
+}
+/* ===== RESET ===== */
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+/* ===== ANIMATED BACKGROUND ===== */
+body{
+    width:100%;
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background: linear-gradient(-45deg,#ff9a9e,#fad0c4,#fad0c4,#ffdde1);
+    background-size:400% 400%;
+    animation: gradientBG 12s ease infinite;
+    overflow:hidden;
+}
+
+@keyframes gradientBG{
+    0%{background-position:0% 50%}
+    50%{background-position:100% 50%}
+    100%{background-position:0% 50%}
+}
+
+/* ===== GLASS CONTAINER ===== */
+.container{
+    backdrop-filter: blur(15px);
+    background: rgba(255,255,255,0.2);
+    border-radius:25px;
+    padding:40px;
+    text-align:center;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    gap:25px;
+    box-shadow:0 20px 50px rgba(0,0,0,0.2);
+    animation: fadeIn 1.2s ease;
+}
+
+@keyframes fadeIn{
+    from{opacity:0; transform:translateY(40px);}
+    to{opacity:1; transform:translateY(0);}
+}
+
+/* ===== GIF HOVER ===== */
+.tenor-gif-embed{
+    max-width:220px;
+    border-radius:20px;
+    overflow:hidden;
+    transition:0.4s ease;
+}
+.tenor-gif-embed:hover{
+    transform:scale(1.1) rotate(2deg);
+    box-shadow:0 15px 40px rgba(255,0,100,0.6);
+}
+
+/* ===== TITLE EFFECT ===== */
+h1{
+    font-size:28px;
+    color:#fff;
+    text-shadow:0 5px 15px rgba(0,0,0,0.3);
+    animation: floatText 3s ease-in-out infinite;
+}
+
+@keyframes floatText{
+    0%,100%{transform:translateY(0)}
+    50%{transform:translateY(-8px)}
+}
+
+/* ===== BUTTONS ===== */
+.btn{
+    display:flex;
+    gap:25px;
+}
+
+.btn a{
+    position:relative;
+    text-decoration:none;
+    padding:14px 35px;
+    border-radius:50px;
+    font-weight:bold;
+    font-size:17px;
+    color:#fff;
+    background:linear-gradient(45deg,#ff4d6d,#ff758f);
+    transition:all 0.35s ease;
+    box-shadow:0 10px 25px rgba(0,0,0,0.3);
+    overflow:hidden;
+}
+
+/* glow effect */
+.btn a::before{
+    content:"";
+    position:absolute;
+    top:0;
+    left:-100%;
+    width:100%;
+    height:100%;
+    background:linear-gradient(120deg,transparent,rgba(255,255,255,0.5),transparent);
+    transition:0.6s;
+}
+
+.btn a:hover::before{
+    left:100%;
+}
+
+.btn a:hover{
+    transform:translateY(-8px) scale(1.1);
+    box-shadow:0 20px 40px rgba(255,77,109,0.7);
+}
+
+/* YES button special pulse */
+.btn a:first-child{
+    animation:pulse 2s infinite;
+}
+
+@keyframes pulse{
+    0%{box-shadow:0 0 0 0 rgba(255,77,109,0.6);}
+    70%{box-shadow:0 0 0 20px rgba(255,77,109,0);}
+    100%{box-shadow:0 0 0 0 rgba(255,77,109,0);}
+}
+
+/* ===== FLOATING HEARTS ===== */
+.hearts{
+    position:fixed;
+    inset:0;
+    pointer-events:none;
+    z-index:-1;
+}
+
+.heart{
+    position:absolute;
+    bottom:-20px;
+    font-size:20px;
+    animation:floatUp linear forwards;
+}
+
+@keyframes floatUp{
+    from{
+        transform:translateY(0) scale(1);
+        opacity:1;
+    }
+    to{
+        transform:translateY(-110vh) scale(1.8);
+        opacity:0;
+    }
+}
+
+/* ===== EXPLOSION EFFECT ===== */
+.explosion{
+    position:fixed;
+    inset:0;
+    pointer-events:none;
+}
+
+.sparkle{
+    position:absolute;
+    font-size:30px;
+    animation:explode 1.4s ease-out forwards;
+}
+
+@keyframes explode{
+    from{
+        transform:translate(0,0) scale(0.5);
+        opacity:1;
+    }
+    to{
+        transform:translate(var(--x),var(--y)) scale(2);
+        opacity:0;
+    }
+}
+/* ===== RESET ===== */
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+/* ===== NIGHT SKY BACKGROUND ===== */
+body{
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    overflow:hidden;
+    background: radial-gradient(circle at bottom, #1b2735 0%, #090a0f 100%);
+    color:#fff;
+}
+
+/* ===== STARS ===== */
+.stars{
+    position:fixed;
+    width:100%;
+    height:100%;
+    background:transparent url("https://www.transparenttextures.com/patterns/stardust.png");
+    animation: moveStars 100s linear infinite;
+    z-index:-2;
+}
+
+@keyframes moveStars{
+    from{background-position:0 0;}
+    to{background-position:10000px 5000px;}
+}
+
+/* ===== GLASS CARD ===== */
+.container{
+    backdrop-filter: blur(18px);
+    background: rgba(255,255,255,0.08);
+    border-radius:30px;
+    padding:50px;
+    text-align:center;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    gap:25px;
+    box-shadow:0 25px 60px rgba(0,0,0,0.5);
+    animation: fadeIn 1.2s ease;
+}
+
+@keyframes fadeIn{
+    from{opacity:0; transform:translateY(40px);}
+    to{opacity:1; transform:translateY(0);}
+}
+
+/* ===== GLOWING TITLE ===== */
+h1{
+    font-size:30px;
+    text-shadow:0 0 15px #ff4d6d, 0 0 30px #ff758f;
+    animation: floatText 3s ease-in-out infinite;
+}
+
+@keyframes floatText{
+    0%,100%{transform:translateY(0)}
+    50%{transform:translateY(-10px)}
+}
+
+/* ===== COUPLE NAME GLOW ===== */
+.couple{
+    font-size:22px;
+    font-weight:bold;
+    color:#ff4d6d;
+    text-shadow:0 0 10px #ff4d6d,0 0 25px #ff4d6d;
+}
+
+/* ===== BUTTONS ===== */
+.btn{
+    display:flex;
+    gap:25px;
+}
+
+.btn a{
+    text-decoration:none;
+    padding:14px 35px;
+    border-radius:50px;
+    font-weight:bold;
+    font-size:17px;
+    color:#fff;
+    background:linear-gradient(45deg,#ff4d6d,#ff758f);
+    transition:all 0.35s ease;
+    box-shadow:0 10px 25px rgba(0,0,0,0.3);
+    position:relative;
+    overflow:hidden;
+}
+
+.btn a:hover{
+    transform:translateY(-8px) scale(1.1);
+    box-shadow:0 20px 40px rgba(255,77,109,0.7);
+}
+
+/* ===== TYPEWRITER ===== */
+.typewriter{
+    font-size:18px;
+    border-right:2px solid #fff;
+    white-space:nowrap;
+    overflow:hidden;
+}
+
+/* ===== LOVE TIMER ===== */
+.timer{
+    font-size:18px;
+    margin-top:10px;
+    color:#ffd6e8;
+}
+
+/* ===== FLOATING HEARTS ===== */
+.hearts{
+    position:fixed;
+    inset:0;
+    pointer-events:none;
+    z-index:-1;
+}
+
+.heart{
+    position:absolute;
+    bottom:-20px;
+    font-size:20px;
+    animation:floatUp linear forwards;
+}
+
+@keyframes floatUp{
+    from{transform:translateY(0); opacity:1;}
+    to{transform:translateY(-110vh); opacity:0;}
+}
+
+/* ===== CONFETTI ===== */
+.confetti{
+    position:absolute;
+    width:10px;
+    height:10px;
+    background:red;
+    animation: fall 3s linear forwards;
+}
+
+@keyframes fall{
+    to{
+        transform:translateY(100vh) rotate(720deg);
+        opacity:0;
+    }
+}
+
+/* ===== DARK TOGGLE ===== */
+.toggle{
+    position:fixed;
+    top:20px;
+    right:20px;
+    cursor:pointer;
+    font-size:22px;
+}
+/* ===== CINEMATIC MODE ===== */
+.cinematic{
+    position:fixed;
+    inset:0;
+    background:black;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    z-index:9999;
+    animation: fadeIn 1s ease;
+}
+
+.ring{
+    font-size:80px;
+    cursor:pointer;
+    animation: pulseRing 2s infinite;
+}
+
+@keyframes pulseRing{
+    0%{transform:scale(1);}
+    50%{transform:scale(1.2);}
+    100%{transform:scale(1);}
+}
+
+.proposal-text{
+    color:white;
+    margin-top:20px;
+    font-size:20px;
+}
+
+/* Memory Gallery */
+.memory-gallery{
+    margin-top:30px;
+    display:flex;
+    gap:15px;
+    justify-content:center;
+}
+
+.memory-gallery img{
+    width:120px;
+    height:150px;
+    object-fit:cover;
+    border-radius:15px;
+    transition:0.4s;
+    box-shadow:0 10px 25px rgba(255,77,109,0.4);
+}
+
+.memory-gallery img:hover{
+    transform:scale(1.2);
+}
+
+/* Secret Button */
+.secret-btn{
+    margin-top:25px;
+    padding:12px 25px;
+    border:none;
+    border-radius:30px;
+    background:linear-gradient(45deg,#ff4d6d,#ff758f);
+    color:white;
+    font-weight:bold;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+.secret-btn:hover{
+    transform:scale(1.1);
+}

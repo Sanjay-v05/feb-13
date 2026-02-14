@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Our Digital Love Story 💖</title>
+
+<style>
+/* ---------------- GLOBAL ---------------- */
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:sans-serif;
+}
+
+body{
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background: radial-gradient(circle at bottom, #0d1b2a 0%, #000814 70%);
+    overflow:hidden;
+    color:white;
+    text-align:center;
+}
+
+/* ---------------- STARS ---------------- */
+.stars, .hearts{
+    position:fixed;
+    inset:0;
+    pointer-events:none;
+}
+
+.star{
+    position:absolute;
+    width:2px;
+    height:2px;
+    background:white;
+    border-radius:50%;
+    animation:twinkle 2s infinite alternate;
+}
+
+@keyframes twinkle{
+    from{opacity:0.2;}
+    to{opacity:1;}
+}
+
+/* ---------------- METEOR ---------------- */
+.meteor{
+    position:fixed;
+    top:0;
+    left:-100px;
+    width:3px;
+    height:3px;
+    background:white;
+    box-shadow:0 0 10px white,0 0 20px white;
+    animation:shoot 4s linear infinite;
+}
+
+@keyframes shoot{
+    0%{transform:translate(0,0);opacity:1;}
+    100%{transform:translate(120vw,60vh);opacity:0;}
+}
+
+/* ---------------- HEARTS ---------------- */
+.heart{
+    position:absolute;
+    bottom:-20px;
+    font-size:20px;
+    animation:floatUp linear forwards;
+}
+
+@keyframes floatUp{
+    from{transform:translateY(0) scale(1);opacity:1;}
+    to{transform:translateY(-110vh) scale(1.5);opacity:0;}
+}
+
+/* ---------------- CONTAINER ---------------- */
+.container{
+    z-index:2;
+    max-width:400px;
+    padding:20px;
+}
+
+/* ---------------- NAMES ---------------- */
+.couple {
+    font-size: 28px;
+    background: linear-gradient(45deg,#ff4d6d,#ff99ac,#ffd6e0);
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+    animation: glow 2s infinite alternate;
+}
+
+
+@keyframes glow{
+    from{text-shadow:0 0 10px #ff4d6d;}
+    to{text-shadow:0 0 30px #ff99ac;}
+}
+
+/* ---------------- TIMER ---------------- */
+#timer{
+    margin:10px 0 20px;
+}
+
+/* ---------------- CHAT ---------------- */
+.chat-container{
+    display:flex;
+    flex-direction:column;
+    gap:10px;
+    margin:20px 0;
+}
+
+.chat{
+    padding:8px 14px;
+    border-radius:20px;
+    max-width:75%;
+    font-size:14px;
+    opacity:0;
+    animation:fadeIn 0.5s forwards;
+}
+
+.chat.left{
+    background:white;
+    color:black;
+    align-self:flex-start;
+}
+
+.chat.right{
+    background:#ff4d6d;
+    align-self:flex-end;
+}
+
+@keyframes fadeIn{
+    to{opacity:1;}
+}
+
+/* ---------------- SLIDESHOW ---------------- */
+.slideshow{
+    position:relative;
+    width:100%;
+    height:200px;
+    margin:20px 0;
+    border-radius:20px;
+    overflow:hidden;
+}
+
+.slide{
+    position:absolute;
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    opacity:0;
+    transition:opacity 1s;
+}
+
+.slide.active{
+    opacity:1;
+}
+
+/* ---------------- BUTTONS ---------------- */
+button{
+    padding:10px 20px;
+    border:none;
+    border-radius:25px;
+    background:#ff4d6d;
+    color:white;
+    cursor:pointer;
+    margin:10px;
+    transition:0.3s;
+}
+
+button:hover{
+    transform:scale(1.1);
+}
+
+/* ---------------- EXPLOSION ---------------- */
+.sparkle{
+    position:fixed;
+    font-size:25px;
+    animation:explode 1.5s forwards;
+}
+
+@keyframes explode{
+    from{transform:translate(0,0);opacity:1;}
+    to{transform:translate(var(--x),var(--y)) scale(2);opacity:0;}
+}
+</style>
+</head>
+
+<body>
+
+<div class="stars"></div>
+<div class="hearts"></div>
+<div class="meteor"></div>
+
+<div class="container">
+
+<h2 class="couple">Sanjay ❤️ HerName</h2>
+<h3 id="timer"></h3>
+
+<h1>Our Digital Love Story 💖</h1>
+
+<div class="chat-container">
+    <div class="chat left">Hey… I have something to say 😳</div>
+    <div class="chat right">What is it? 🤭</div>
+    <div class="chat left">You make my world brighter 💖</div>
+    <div class="chat right">Awww 🥰</div>
+</div>
+
+<div class="slideshow">
+    <img src="https://picsum.photos/400/200?1" class="slide active">
+    <img src="https://picsum.photos/400/200?2" class="slide">
+    <img src="https://picsum.photos/400/200?3" class="slide">
+</div>
+
+<button id="yesBtn">💍 Say YES</button>
+<button id="hugBtn">🤗 Send Hug</button>
+
+<p id="message"></p>
+
+</div>
+
+<audio id="bgMusic" loop>
+<source src="https://assets.mixkit.co/music/preview/mixkit-love-romantic-ambient-2018.mp3">
+</audio>
+
+<script>
+/* ---------- MUSIC ---------- */
+const bgMusic=document.getElementById("bgMusic");
+document.addEventListener("click",()=>{
+    if(bgMusic.paused){
+        bgMusic.volume=0.4;
+        bgMusic.play();
+    }
+},{once:true});
+
+/* ---------- STARS ---------- */
+const stars=document.querySelector(".stars");
+for(let i=0;i<100;i++){
+    const star=document.createElement("div");
+    star.className="star";
+    star.style.top=Math.random()*100+"vh";
+    star.style.left=Math.random()*100+"vw";
+    star.style.animationDuration=(Math.random()*2+1)+"s";
+    stars.appendChild(star);
+}
+
+/* ---------- HEARTS ---------- */
+const hearts=document.querySelector(".hearts");
+function createHeart(){
+    const heart=document.createElement("div");
+    heart.className="heart";
+    heart.innerText=["💖","💕","💘","💗"][Math.floor(Math.random()*4)];
+    heart.style.left=Math.random()*100+"vw";
+    heart.style.animationDuration=(Math.random()*3+3)+"s";
+    hearts.appendChild(heart);
+    setTimeout(()=>heart.remove(),6000);
+}
+setInterval(createHeart,800);
+
+/* ---------- TIMER ---------- */
+const timer=document.getElementById("timer");
+const startDate=new Date("2025-02-10");
+setInterval(()=>{
+    const now=new Date();
+    const diff=now-startDate;
+    const days=Math.floor(diff/(1000*60*60*24));
+    timer.innerText="💞 Together for "+days+" days";
+},1000);
+
+/* ---------- SLIDESHOW ---------- */
+const slides=document.querySelectorAll(".slide");
+let current=0;
+setInterval(()=>{
+    slides[current].classList.remove("active");
+    current=(current+1)%slides.length;
+    slides[current].classList.add("active");
+},3000);
+
+/* ---------- YES EXPLOSION ---------- */
+document.getElementById("yesBtn").addEventListener("click",()=>{
+    for(let i=0;i<40;i++){
+        const sparkle=document.createElement("div");
+        sparkle.className="sparkle";
+        sparkle.innerText=["💍","🎉","✨","💖"][Math.floor(Math.random()*4)];
+        sparkle.style.left="50%";
+        sparkle.style.top="50%";
+        sparkle.style.setProperty("--x",(Math.random()*400-200)+"px");
+        sparkle.style.setProperty("--y",(Math.random()*400-200)+"px");
+        document.body.appendChild(sparkle);
+        setTimeout(()=>sparkle.remove(),1500);
+    }
+});
+
+/* ---------- HUG ---------- */
+document.getElementById("hugBtn").addEventListener("click",()=>{
+    document.getElementById("message").innerText="You just received the warmest hug ever 🤗💞";
+    for(let i=0;i<10;i++) createHeart();
+});
+</script>
+
+</body>
+</html>
